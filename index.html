@@ -191,6 +191,8 @@ h1,h2,h3{margin:0}
 .work .bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:760px){#trabajos .work{grid-template-columns:minmax(0,1fr)}}
 .wb-feature-label{animation:none;color:#283747}
+.wb-featured .pv{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.wb-featured .bar{border-bottom:1px solid #b6c2d1}
 .wb-project-cover{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;background:#111713}
 .wb-cover-carito{background:#24130d}
 .wb-cover-luvami{background:#fae8ef}
@@ -587,34 +589,6 @@ footer{margin-top:clamp(64px,8vw,110px);border-top:1px solid var(--line);backgro
       <div class="chips-s"><span>Eventos</span><span>Galería</span><span>Consultas</span></div>
       <a class="visit wb-project-link" href="https://mia-botanic-club.pages.dev/" target="_blank" rel="noopener noreferrer">Ver proyecto <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </article>
-    <article class="proj wb-featured" data-r data-title="Hotel Country">
-      <div class="tilt"><div class="pv">
-        <div class="bar"><i></i><i></i><i></i><span>country-hotel.trjospuntocom.workers.dev</span><em class="live wb-feature-label">Destacado</em></div>
-        <div class="vp wb-external-preview ready">
-          <iframe class="thumb" title="Vista previa de Hotel Country" src="https://country-hotel.trjospuntocom.workers.dev/" loading="lazy" tabindex="-1" aria-hidden="true" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin" allow="autoplay 'none'; camera 'none'; microphone 'none'; geolocation 'none'"></iframe>
-          <a class="expand wb-project-link" href="https://country-hotel.trjospuntocom.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Hotel Country en una pestaña nueva"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg> Abrir proyecto</span></a>
-          <div class="glare"></div>
-        </div>
-      </div></div>
-      <div class="proj-meta"><div><h3>Hotel Country</h3><div class="sub">Hotelería · Nuevo Chimbote</div></div></div>
-      <p>Recorrido visual por habitaciones, servicios e instalaciones, con acceso a consultas de alojamiento.</p>
-      <div class="chips-s"><span>Hotelería</span><span>Habitaciones</span><span>Consultas</span></div>
-      <a class="visit wb-project-link" href="https://country-hotel.trjospuntocom.workers.dev/" target="_blank" rel="noopener noreferrer">Ver proyecto <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-    </article>
-    <article class="proj wb-featured" data-r data-title="D’Carito Restaurant Grill">
-      <div class="tilt"><div class="pv">
-        <div class="bar"><i></i><i></i><i></i><span>dcarito-grill.trjospuntocom.workers.dev</span><em class="live wb-feature-label">Destacado</em></div>
-        <div class="vp wb-external-preview ready">
-          <img class="wb-project-cover wb-cover-carito" src="work/carito.webp" alt="" width="800" height="420" loading="lazy" decoding="async">
-          <a class="expand wb-project-link" href="https://dcarito-grill.trjospuntocom.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Abrir D’Carito Restaurant Grill en una pestaña nueva"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg> Abrir proyecto</span></a>
-          <div class="glare"></div>
-        </div>
-      </div></div>
-      <div class="proj-meta"><div><h3>D’Carito Restaurant Grill</h3><div class="sub">Gastronomía · Nuevo Chimbote</div></div></div>
-      <p>Carta interactiva con selección de platos y una sección de consultas por mesas y eventos.</p>
-      <div class="chips-s"><span>Carta digital</span><span>Restaurante</span><span>Eventos</span></div>
-      <a class="visit wb-project-link" href="https://dcarito-grill.trjospuntocom.workers.dev/" target="_blank" rel="noopener noreferrer">Ver proyecto <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-    </article>
     <article class="proj wb-featured" data-r data-title="Luvami Salón &amp; Spa">
       <div class="tilt"><div class="pv">
         <div class="bar"><i></i><i></i><i></i><span>luvami-salon-spa.trjospuntocom.workers.dev</span><em class="live wb-feature-label">Destacado</em></div>
@@ -677,6 +651,34 @@ footer{margin-top:clamp(64px,8vw,110px);border-top:1px solid var(--line);backgro
         <p>App para ordenar tus tarjetas, ver con cuál conviene pagar y exportar movimientos a CSV o JSON.</p>
         <div class="chips-s"><span>Web app</span><span>Exportar CSV</span><span>Sin servidor</span></div>
         <button class="visit" type="button" data-open="tarjetero">Explorar el diseño <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div></article>
+    <article class="proj wb-cloud-project" data-r data-title="Hotel Country">
+      <div class="tilt"><div class="pv">
+        <div class="bar"><i></i><i></i><i></i><span>country-hotel.trjospuntocom.workers.dev</span><em class="live">En vivo</em></div>
+        <div class="vp wb-external-preview ready">
+          <iframe class="thumb" title="Vista previa de Hotel Country" src="https://country-hotel.trjospuntocom.workers.dev/" loading="lazy" tabindex="-1" aria-hidden="true" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin" allow="autoplay 'none'; camera 'none'; microphone 'none'; geolocation 'none'"></iframe>
+          <a class="expand wb-project-link" href="https://country-hotel.trjospuntocom.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Hotel Country en una pestaña nueva"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg> Abrir proyecto</span></a>
+          <div class="glare"></div>
+        </div>
+      </div></div>
+      <div class="proj-meta"><div><h3>Hotel Country</h3><div class="sub">Hotelería · Nuevo Chimbote</div></div></div>
+      <p>Recorrido visual por habitaciones, servicios e instalaciones, con acceso a consultas de alojamiento.</p>
+      <div class="chips-s"><span>Hotelería</span><span>Habitaciones</span><span>Consultas</span></div>
+      <a class="visit wb-project-link" href="https://country-hotel.trjospuntocom.workers.dev/" target="_blank" rel="noopener noreferrer">Ver proyecto <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </article>
+    <article class="proj wb-cloud-project" data-r data-title="D’Carito Restaurant Grill">
+      <div class="tilt"><div class="pv">
+        <div class="bar"><i></i><i></i><i></i><span>dcarito-grill.trjospuntocom.workers.dev</span><em class="live">En vivo</em></div>
+        <div class="vp wb-external-preview ready">
+          <img class="wb-project-cover wb-cover-carito" src="work/carito.webp" alt="" width="800" height="420" loading="lazy" decoding="async">
+          <a class="expand wb-project-link" href="https://dcarito-grill.trjospuntocom.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Abrir D’Carito Restaurant Grill en una pestaña nueva"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg> Abrir proyecto</span></a>
+          <div class="glare"></div>
+        </div>
+      </div></div>
+      <div class="proj-meta"><div><h3>D’Carito Restaurant Grill</h3><div class="sub">Gastronomía · Nuevo Chimbote</div></div></div>
+      <p>Carta interactiva con selección de platos y una sección de consultas por mesas y eventos.</p>
+      <div class="chips-s"><span>Carta digital</span><span>Restaurante</span><span>Eventos</span></div>
+      <a class="visit wb-project-link" href="https://dcarito-grill.trjospuntocom.workers.dev/" target="_blank" rel="noopener noreferrer">Ver proyecto <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </article>
   </div>
 </section>
 
