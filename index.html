@@ -559,8 +559,55 @@ footer{margin-top:clamp(64px,8vw,110px);border-top:1px solid var(--line);backgro
       <div class="eyebrow">TRABAJOS</div>
       <h2 class="h2">Diseños reales, <span class="it">míralos en vivo.</span></h2>
     </div>
-    <p class="lead" data-r style="--d:.15s">Cada vista previa es el sitio funcionando y se recorre sola. Ábrelo completo y pruébalo en versión PC o celular.</p>
+    <p class="lead" data-r style="--d:.15s">También puedes recorrer las vistas previas interactivas de otros diseños del portafolio.</p>
   </div>
+<style>
+.cf-feature { margin: 0 0 clamp(54px, 8vw, 96px); }
+.cf-head { display:flex; gap:16px 28px; justify-content:space-between; align-items:end; flex-wrap:wrap; margin:0 0 24px; }
+.cf-head h3 { font: 500 clamp(33px,5vw,56px)/1 var(--serif); letter-spacing:-.055em; margin:8px 0 0; }
+.cf-head p { margin:0; color:var(--muted); font-size:15px; max-width:43ch; }
+.cf-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.cf-card { min-width:0; display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--line); border-radius:18px; background:var(--card); }
+.cf-art { aspect-ratio:16/7; position:relative; isolation:isolate; display:grid; place-items:center; overflow:hidden; background:var(--art); color:var(--art-ink); }
+.cf-art::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--art-lines); opacity:.72; }
+.cf-art strong { font:500 clamp(27px,5.2vw,76px)/.95 var(--serif); letter-spacing:-.045em; text-align:center; padding:20px; }
+.cf-art span { position:absolute; top:14px; left:16px; font:500 10px/1.3 var(--mono); letter-spacing:.13em; }
+.cf-v-mia { --art:#102820; --art-ink:#a9f6d5; --art-lines:repeating-radial-gradient(ellipse at 85% 88%,#94edc455 0 1px,transparent 1px 11px),radial-gradient(ellipse at 26% 145%,#318d65,transparent 60%); }
+.cf-v-country { --art:#101624; --art-ink:#ffdfab; --art-lines:repeating-linear-gradient(125deg,#e1b87350 0 1px,transparent 1px 14px),radial-gradient(ellipse at 94% 110%,#8c622f,transparent 70%); }
+.cf-v-carito { --art:#28150f; --art-ink:#ffd6b3; --art-lines:repeating-radial-gradient(ellipse at 0% 145%,#ff925855 0 1px,transparent 1px 14px),radial-gradient(at 85% 120%,#b74d2c,transparent 65%); }
+.cf-v-luvami { --art:#fae9e9; --art-ink:#592b46; --art-lines:repeating-radial-gradient(ellipse at 100% 110%,#b463843c 0 1px,transparent 1px 11px),radial-gradient(at 100% 120%,#e3b5c9,transparent 68%); }
+.cf-info { padding:clamp(17px,2.2vw,30px); display:flex; flex:1; flex-direction:column; gap:8px; align-items:start; }
+.cf-meta { color:var(--muted); font:500 10px/1.5 var(--mono); text-transform:uppercase; letter-spacing:.1em; }
+.cf-info h4 { color:var(--ink); margin:0; font:600 clamp(20px,2.8vw,30px)/1.2 var(--sans); letter-spacing:-.035em; }
+.cf-info p { margin:0; color:var(--muted); font-size:15px; line-height:1.55; }
+.cf-link { display:inline-flex; align-items:center; gap:9px; color:var(--ink); text-underline-offset:5px; min-height:44px; padding:6px 4px; margin-top:auto; font-weight:600; }
+.cf-link:hover { color:var(--accent-ink); }
+@media(max-width: 650px){.cf-grid{grid-template-columns:minmax(0,1fr)}.cf-art{aspect-ratio:16/6}.cf-art strong{font-size:clamp(35px,10vw,58px)}}
+</style>
+<section id="destacados-cloudflare" class="cf-feature" aria-labelledby="cf-title">
+  <div class="cf-head">
+    <div><div class="eyebrow">SELECCIÓN WB · CLOUDFLARE</div><h3 id="cf-title">Proyectos destacados</h3></div>
+    <p>Cuatro propuestas de diseño para negocios locales. Abre cada demo para recorrer el sitio.</p>
+  </div>
+  <div class="cf-grid">
+    <article class="cf-card">
+      <div class="cf-art cf-v-mia" aria-hidden="true"><span>01 / EVENTOS</span><strong>MIA</strong></div>
+      <div class="cf-info"><div class="cf-meta">Eventos · Demo</div><h4>Mia Botanic Club</h4><p>Diseño inmersivo con galería de noches, programación artística y consultas de mesas.</p><a class="cf-link" href="https://mia-botanic-club.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Ver demo de Mia Botanic Club (nueva pestaña)">Ver demo <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cf-card">
+      <div class="cf-art cf-v-country" aria-hidden="true"><span>02 / HOTELERÍA</span><strong>COUNTRY</strong></div>
+      <div class="cf-info"><div class="cf-meta">Hotelería · Demo</div><h4>Hotel Country</h4><p>Recorrido visual por habitaciones, servicios e instalaciones, con acceso a consultas de alojamiento.</p><a class="cf-link" href="https://country-hotel.trjospuntocom.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Ver demo de Hotel Country (nueva pestaña)">Ver demo <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cf-card">
+      <div class="cf-art cf-v-carito" aria-hidden="true"><span>03 / GASTRONOMÍA</span><strong>D’Carito</strong></div>
+      <div class="cf-info"><div class="cf-meta">Gastronomía · Demo</div><h4>D’Carito Restaurant Grill</h4><p>Carta interactiva con selección de platos y una sección para consultar por mesas y eventos.</p><a class="cf-link" href="https://dcarito-grill.trjospuntocom.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Ver demo de D’Carito Restaurant Grill (nueva pestaña)">Ver demo <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cf-card">
+      <div class="cf-art cf-v-luvami" aria-hidden="true"><span>04 / BELLEZA</span><strong>Luvami</strong></div>
+      <div class="cf-info"><div class="cf-meta">Belleza · Demo</div><h4>Luvami Salón &amp; Spa</h4><p>Catálogo de servicios y un recorrido para elegir qué hacerse y consultar cómo reservar.</p><a class="cf-link" href="https://luvami-salon-spa.trjospuntocom.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Ver demo de Luvami Salón y Spa (nueva pestaña)">Ver demo <span aria-hidden="true">↗</span></a></div>
+    </article>
+  </div>
+</section>
   <div class="work">
     <article class="proj feat" data-r data-title="Steven Gym"><div class="tilt"><div class="pv">
           <div class="bar"><i></i><i></i><i></i><span>stevengym.pe</span><em class="live">En vivo</em></div>
