@@ -187,6 +187,9 @@ h1,h2,h3{margin:0}
 .visit svg{transition:transform .3s var(--ease)}
 .visit:hover svg{transform:translate(3px,-3px)}
 
+.work>.proj,.work .tilt,.work .pv,.work .bar span{min-width:0}
+.work .bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:760px){#trabajos .work{grid-template-columns:minmax(0,1fr)}}
 .wb-feature-label{animation:none;color:#283747}
 .wb-project-cover{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;background:#111713}
 .wb-cover-carito{background:#24130d}
