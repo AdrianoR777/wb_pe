@@ -906,7 +906,7 @@ img.phone-s{display:block;width:100%;height:100%;object-fit:cover;object-positio
     <p>Tu consentimiento, que das al escribirme o al marcar la casilla del Libro de Reclamaciones, y el cumplimiento de obligaciones legales y contractuales.</p>
 
     <h3>5. Terceros y transferencias</h3>
-    <p>Intervienen proveedores necesarios para operar: Vercel (alojamiento), Google Fonts (tipografías), WhatsApp de Meta y el servicio de correo electrónico. Pueden tratar datos fuera del Perú bajo sus propias políticas. Solo compartiré datos con autoridades cuando la ley lo exija.</p>
+    <p>Intervienen proveedores necesarios para operar: Cloudflare y Vercel (alojamiento), Google Fonts (tipografías), WhatsApp de Meta y el servicio de correo electrónico. Pueden tratar datos fuera del Perú bajo sus propias políticas. Solo compartiré datos con autoridades cuando la ley lo exija.</p>
 
     <h3>6. Conservación</h3>
     <p>Conversaciones y cotizaciones: hasta 2 años después del último contacto. Reclamos y quejas: el plazo que exige la normativa de consumo, mínimo 2 años desde su registro. Después se eliminan.</p>
@@ -1305,15 +1305,31 @@ function stopMotion(){
   }
   motionButton(previous);
 }
+// Se descarga entero (pesan poco): así se puede saltar aunque el hosting no acepte rangos.
+const motionBlobs = new WeakMap();
+async function loadMotion(video){
+  try {
+    const response = await fetch(video.dataset.motionSrc);
+    if (!response.ok) throw new Error('Video no disponible');
+    motionBlobs.set(video, URL.createObjectURL(await response.blob()));
+  } catch {
+    motionFailed.add(video);
+  }
+  if (motionActive !== video) return;
+  motionActive = undefined;
+  if (motionBlobs.has(video)) playMotion(video);
+}
 function playMotion(video){
   if (document.hidden || viewer.open) return;
   if (motionActive !== video) {
     stopMotion();
     motionActive = video;
     video.muted = true;
+    if (!motionBlobs.has(video)) { loadMotion(video); return; }
     // Empieza donde la web ya cargó: las grabaciones abren con la pantalla vacía.
-    video.src = video.dataset.motionSrc + '#t=' + video.dataset.start;
+    video.src = motionBlobs.get(video) + '#t=' + video.dataset.start;
   }
+  if (!video.hasAttribute('src')) return;
   const playing = video.play();
   playing?.catch(err => {
     if (motionActive !== video || err.name === 'AbortError') return;
