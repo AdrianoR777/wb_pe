@@ -242,14 +242,14 @@ h1,h2,h3{margin:0}
 
 /* Bodoni: trazos finos más gruesos para que las cifras y comas se lean en pantalla */
 .hero h1,.h2,.seven,.plan .price,.legal-head h2{font-optical-sizing:none;font-variation-settings:'opsz' 20}
-.hero h1{font-size:clamp(38px,5.1vw,76px);line-height:1.04}
+.hero h1{font-size:clamp(34px,min(4.7vw,10.5vh),67px);line-height:1.04}
 .live.demo::before{background:#8A8D94}
 .wb-motion-toggle{display:grid;place-items:center;top:auto;bottom:10px;right:10px;width:44px;padding:0}
 .wb-motion-toggle .i-pause,.wb-motion-toggle[data-playing] .i-play{display:none}
 .wb-motion-toggle[data-playing] .i-pause{display:inline}
 
 /* ===== PORTADA: muro de pantallas ===== */
-.cine{position:relative;height:230vh;height:230svh;margin-top:-90px;--tw:64vw}
+.cine{position:relative;height:190vh;height:190svh;margin-top:-90px;--tw:64vw}
 .cine-pin{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#050506}
 .bay{position:absolute;inset:0;background:url(work/bahia.webp) 50% 100%/max(1300px,100%) auto no-repeat,url(work/via.webp) 60% 0/max(1250px,104%) auto no-repeat,linear-gradient(#070B19,#111A38 62%,#0A0F1E 78%,#05070C)}
 .wall-dim{position:absolute;inset:0;background:#05070C;opacity:0;will-change:opacity}
@@ -266,27 +266,26 @@ h1,h2,h3{margin:0}
 .pan:not(.on) .ref{display:none}
 .cine.away .ref{display:none}
 .cine.arrived .pan:not(.on){visibility:hidden}
-.hobj{position:absolute;right:-8%;bottom:-19%;width:38%;transform:translateZ(calc(var(--tw)*.17))}
+.hobj{position:absolute;right:-6%;bottom:-9%;width:33%;transform:translateZ(calc(var(--tw)*.17))}
 .hobj img{display:block;width:100%;height:auto;aspect-ratio:1}
 .hglow{--tint:#D07B45;position:absolute;left:69%;top:45%;width:56vw;height:56vw;max-width:900px;max-height:900px;margin:0;transform:translate(-50%,-50%);opacity:.34;background:radial-gradient(closest-side,var(--tint),color-mix(in srgb,var(--tint) 40%,transparent) 45%,transparent)}
 .roll{position:relative}
 .roll > span{display:inline-block;white-space:nowrap}
 .roll > .old{position:absolute;left:0;top:0}
-.reel{display:flex;align-items:flex-end;gap:10px;margin-top:22px;max-width:560px}
-.reel button{flex:1 1 auto;min-width:0;min-height:44px;padding:0;border:0;background:none;color:#A9ADB4;font:500 14px/1 var(--sans);text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:9px;transition:color .25s}
-.reel button:hover,.reel button.on{color:#fff}
-.reel i{display:block;height:2px;border-radius:2px;background:rgba(255,255,255,.24);overflow:hidden}
-.reel b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
-.reel .on b{animation:fill 4.6s linear forwards}
+.reel{display:flex;gap:6px;padding:6px;border-radius:22px;background:#121828;box-shadow:inset 0 0 0 1px #2E3750}
+.reel button{position:relative;flex:1 1 0;min-width:0;min-height:76px;padding:6px 2px 12px;border:0;border-radius:16px;background:none;color:#C3C8D6;font:500 14px/1.1 var(--sans);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:background .3s,color .3s}
+.reel .mi{--m:40px}.reel button:hover{background:#1A2342;color:#fff}.reel button.on{background:#223060;color:#fff}.reel .on .mi{transform:scale(1.14)}
+.reel u{position:absolute;left:14px;right:14px;bottom:6px;height:3px;border-radius:3px;overflow:hidden;opacity:0}.reel .on u{opacity:1;background:rgba(255,255,255,.2)}
+.reel b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}.reel .on b{animation:fill 4.6s linear forwards}
 .cine.rest .reel b,.cine.held .reel b{animation-play-state:paused}
+.reel .reel-stop{flex:0 0 46px;padding:0}.reel .p2,.cine.held .reel .p1{display:none}.cine.held .reel .p2{display:inline}
 @keyframes fill{to{transform:scaleX(1)}}
-.reel .reel-stop{flex:0 0 44px;align-items:center}
-.reel .p2,.cine.held .reel .p1{display:none}.cine.held .reel .p2{display:inline}
 @keyframes lampon{0%{opacity:0}35%{opacity:.5}45%{opacity:.15}100%{opacity:1}}
-.cine-shade{position:absolute;inset:0;pointer-events:none;will-change:opacity;background:linear-gradient(90deg,rgba(5,8,18,.88),rgba(5,8,18,.7) 30%,rgba(5,8,18,0) 60%)}
-.hero{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;justify-content:center;gap:26px;padding-top:90px;will-change:opacity,transform}
+.cine-shade{position:absolute;inset:0;pointer-events:none;will-change:opacity;background:linear-gradient(90deg,rgba(5,8,18,.8),rgba(5,8,18,.5) 30%,rgba(5,8,18,0) 52%)}
+.hero{position:absolute;inset:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:clamp(28px,4vw,64px);align-items:center;padding-top:84px;will-change:opacity,transform}
+/* Dos grupos: a un lado qué hago y cómo escribirme; al otro, las pantallas con los rubros que las cambian. */
+.hero-txt{display:flex;flex-direction:column;gap:24px}.hero-side{display:flex;flex-direction:column;gap:clamp(30px,6vh,58px)}.hero-slot{width:100%;aspect-ratio:16/10;max-height:54vh}
 .cine.away .hero{visibility:hidden}
-.hero>*{max-width:620px}
 .hero p{text-wrap:pretty}
 .cine-end{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;gap:20px;opacity:0;transform:translateY(24px);transition:opacity .45s,transform .6s var(--ease)}
 .cine.arrived .cine-end{opacity:1;transform:none}
@@ -610,7 +609,20 @@ footer{position:relative;background:#05070C;color:#E6E6E6;box-shadow:0 0 0 100vm
 .dev-tabs.auto [aria-pressed="true"]>i{opacity:1}.dev-tabs.auto [aria-pressed="true"]>i i{animation:fill 4.4s linear forwards}.dev-tabs.rest i i{animation-play-state:paused!important}
 @media (max-width:1100px){.try{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "d" "t" "f";gap:20px}.try-h{text-align:left}.dev{width:min(100%,680px);margin-inline:auto}.dev-tabs{margin-top:22px}}
 @media (max-width:389px){.steps button{font-size:12px!important}}
-@media (max-width:760px) and (max-height:700px){.hero .eyebrow,#heroCopy > p{display:none}}
+@media (max-width:760px),(max-width:1024px) and (orientation:portrait){
+  .hero{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:clamp(10px,1.7vh,18px);padding-top:104px;padding-bottom:36px}
+  .hero-txt,.hero-side{display:contents}.hero .eyebrow{display:none}.hero h1{order:1}.hero-txt > p{order:2}.hero-slot{order:3;flex:1;min-height:0;aspect-ratio:auto;max-height:none}.hero .reel{order:4}.hero .cta-row{order:5}
+  .cine-shade{background:linear-gradient(rgba(5,8,18,.62),rgba(5,8,18,.1) 44%)!important}
+  #cineEnd{top:calc(44svh + var(--tw)*.3125 + 30px);bottom:auto!important}.hero h1{font-size:clamp(40px,7.6vw,66px)}
+}
+@media (max-width:760px){
+  .hero{padding-top:84px}.hero h1{font-size:clamp(32px,min(10.4vw,5.6vh),44px)}.hero-txt > p{font-size:16.5px;line-height:1.45}
+  .reel{padding:5px;gap:3px;border-radius:18px}.reel button{min-height:50px;padding:2px 0 7px;border-radius:13px}.reel button span{display:none}.reel .mi{--m:36px}.reel u{bottom:3px;left:10px;right:10px}.reel .reel-stop{flex:0 0 40px}
+  .hero .cta-row{display:flex;flex-direction:column;gap:2px}#heroCopy .cta-row .btn{flex:none;width:100%;min-height:54px}#heroCopy .cta-row .btn-line{min-height:44px;border:0;background:none;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}#heroCopy .btn-line::before{display:none}
+}
+@media (max-width:760px) and (max-height:720px){.hero-txt > p,#heroCopy .btn-line{display:none}}
+/* Celular acostado */
+@media (max-height:520px) and (min-width:761px){.cine-pin{min-height:330px}.hero{padding-top:80px;padding-bottom:10px;gap:24px}.hero .eyebrow,.hero-txt > p{display:none}.hero-txt{gap:16px}.hero-side{gap:14px}.hero-slot{max-height:44vh}.reel button{min-height:46px;padding:0 0 6px}.reel button span{display:none}.reel .mi{--m:34px}.hero .cta-row{gap:8px}.hero .btn{min-height:46px;padding-inline:18px;font-size:15px}}
 @media (max-width:1100px) and (min-width:761px){.gal{--w:66vw}.thumbs{overflow-x:auto}.thumbs button{flex:0 0 76px}.quote{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px}.q-rubros{grid-template-columns:repeat(4,minmax(0,1fr))}.q-plans{grid-template-columns:minmax(0,1fr)}.q-plan{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:4px 16px 4px 8px}.q-plan .mi{--m:72px;margin:0;grid-row:1/3}.q-plan small{margin:0;grid-column:3;grid-row:1/3}.q-plan em{margin:0;grid-column:2;justify-self:start}.q-plan:not(:has(em)) b{grid-row:1/3}.extras{grid-template-columns:minmax(0,1fr)}.q-name{flex-direction:column;align-items:stretch;gap:8px}.tk-obj{right:-14px;width:120px}.foot-main{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1024px){.links a:not(.btn){padding:0 12px}.brand small{display:none}}
 @media (max-width:760px){
@@ -671,19 +683,14 @@ footer{position:relative;background:#05070C;color:#E6E6E6;box-shadow:0 0 0 100vm
   .cine{--tw:80vw}
   .grid3{grid-template-columns:1fr 1fr}
   .grid3 .prob:last-child{grid-column:span 2}
-  .hero h1{font-size:clamp(34px,10.6vw,76px)}
 }
 @media (max-width:1024px) and (orientation:portrait){
-  .hero{justify-content:flex-end;padding-bottom:64px}
 }
 /* ===== MÓVIL ===== */
 @media (max-width:760px){
-  .cine{height:190vh;height:190svh;--tw:91vw}
-  .reel{margin-top:12px;gap:8px}.reel button span{display:none}
+  .cine{height:165vh;height:165svh;--tw:91vw}
   .hglow{left:50%;top:32%;width:150vw;height:150vw}
-  .bay{background:url(work/bahia.webp) 50% 15svh/1300px auto no-repeat,url(work/via.webp) 70% 0/1250px auto no-repeat,linear-gradient(#070B19,#111A38 40%,#05070C 60%)}
-  .cine-shade{background:linear-gradient(0deg,rgba(5,7,12,.94),rgba(5,7,12,.72) 44%,rgba(5,7,12,0) 62%)}
-  .hero{justify-content:flex-end;gap:18px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+  .bay{background:url(work/bahia.webp) 50% 21svh/1300px auto no-repeat,url(work/via.webp) 70% 0/1250px auto no-repeat,linear-gradient(#070B19,#111A38 40%,#05070C 60%)}
   .hero .cta-row{gap:10px}
   .cine-end{flex-direction:column;align-items:stretch;bottom:calc(40px + env(safe-area-inset-bottom,0px))}
   .dev .bar{padding-block:5px}.dev .bar .live{display:none}
@@ -815,6 +822,7 @@ footer{position:relative;background:#05070C;color:#E6E6E6;box-shadow:0 0 0 100vm
     </div>
     <div class="cine-shade" id="cineShade" aria-hidden="true"></div>
     <div class="wrap hero" id="heroCopy">
+      <div class="hero-txt">
       <div class="eyebrow fade-in" style="--d:.5s">CHIMBOTE Y NUEVO CHIMBOTE · EN 7 DÍAS</div>
       <h1 aria-label="Tu negocio, abierto en Google las 24 horas.">
         <span class="ln"><span class="roll" id="heroWord" style="--i:4"><span>Tu negocio,</span></span></span>
@@ -828,13 +836,17 @@ footer{position:relative;background:#05070C;color:#E6E6E6;box-shadow:0 0 0 100vm
         Cotizar por WhatsApp</a>
       <a href="#pruebalo" class="btn btn-line">Ver mi negocio en una web</a>
       </div>
+      </div>
+      <div class="hero-side">
+        <div class="hero-slot" id="heroSlot" aria-hidden="true"></div>
       <div class="reel fade-in" id="reel" style="--d:1.6s" role="group" aria-label="Ejemplos por rubro">
-        <button type="button" aria-label="Hotel"><i><b></b></i><span>Hotel</span></button>
-        <button type="button" aria-label="Restaurante"><i><b></b></i><span>Restaurante</span></button>
-        <button type="button" aria-label="Spa"><i><b></b></i><span>Spa</span></button>
-        <button type="button" aria-label="Eventos"><i><b></b></i><span>Eventos</span></button>
-        <button type="button" aria-label="Gimnasio"><i><b></b></i><span>Gimnasio</span></button>
+        <button type="button" aria-label="Hotel"><i class="mi" style="--x:4;--y:0" aria-hidden="true"></i><span>Hotel</span><u><b></b></u></button>
+        <button type="button" aria-label="Restaurante"><i class="mi" style="--x:0;--y:0" aria-hidden="true"></i><span>Restaurante</span><u><b></b></u></button>
+        <button type="button" aria-label="Spa"><i class="mi" style="--x:1;--y:0" aria-hidden="true"></i><span>Spa</span><u><b></b></u></button>
+        <button type="button" aria-label="Eventos"><i class="mi" style="--x:2;--y:0" aria-hidden="true"></i><span>Eventos</span><u><b></b></u></button>
+        <button type="button" aria-label="Gimnasio"><i class="mi" style="--x:0;--y:1" aria-hidden="true"></i><span>Gimnasio</span><u><b></b></u></button>
         <button type="button" class="reel-stop" id="reelStop" aria-label="Pausar la portada" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="p1" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="p2" d="M7 4l13 8-13 8z"/></svg></button>
+      </div>
       </div>
     </div>
     <div class="wrap cine-end" id="cineEnd" inert>
@@ -1700,16 +1712,19 @@ const cine = document.getElementById('inicio');
   let raf = 0, seen = true, loaded = false, last = 0, slow = 0, view, state = '';
   const clamp = n => Math.max(0, Math.min(1, n));
   // Medidas por pantalla: posición inicial, giros, escala inicial y final.
+  const slot = document.getElementById('heroSlot');
+  let stacked = false;
   function size(){
-    const w = innerWidth;
-    view = w <= 760 ? {x:0,y:innerHeight < 700 ? -26 : -27,rx:3,ry:-7,rz:0,a:innerHeight < 700 ? .54 : .68,b:1,end:-8} :
-      w <= 1024 ? (innerHeight > w ? {x:4,y:-19,rx:3,ry:-9,rz:0,a:.68,b:1} : {x:19,y:-5,rx:2,ry:-9,rz:0,a:.55,b:1}) :
-      {x:17,y:-5,rx:2,ry:-9,rz:0,a:.62,b:1};
+    const w = innerWidth, h = innerHeight, o = copy.getBoundingClientRect(), t = slot.getBoundingClientRect(), tw = wall.offsetWidth;
+    stacked = getComputedStyle(slot.parentNode).display === 'contents';
+    const fit = Math.min(t.width / tw, t.height / (tw * .625));
+    view = {x:(t.left - o.left + t.width / 2 - o.width / 2) / w * 100, y:(t.top - o.top + t.height / 2 - o.height / 2) / h * 100,
+      rx:stacked ? 3 : 2, ry:stacked ? -7 : -9, rz:0, a:fit * (stacked ? .96 : .98), b:stacked ? 1 : .95, end:stacked ? -6 : -3};
   }
   // Solo se tocan transform y opacity de cuatro capas: nada se vuelve a maquetar ni a pintar.
   function paint(){
     const {s, x, y} = cur, r = 1 - s, v = view;
-    wall.style.transform = `translate(-50%,-50%) translate3d(${(r*v.x - x*1.6).toFixed(3)}vw,${(r*v.y - y*1.6 + s*(v.end||0)).toFixed(3)}vh,0) rotateX(${(r*(v.rx - y*3)).toFixed(3)}deg) rotateY(${(r*(v.ry + x*5)).toFixed(3)}deg) rotateZ(${(r*v.rz).toFixed(3)}deg) scale(${(v.a + s*(v.b - v.a)).toFixed(4)})`;
+    wall.style.transform = `translate(-50%,-50%) translate3d(${(r*v.x - x*1.6).toFixed(3)}vw,${((r*v.y - y*1.6 + s*(v.end||0)) * innerHeight / 100).toFixed(1)}px,0) rotateX(${(r*(v.rx - y*3)).toFixed(3)}deg) rotateY(${(r*(v.ry + x*5)).toFixed(3)}deg) rotateZ(${(r*v.rz).toFixed(3)}deg) scale(${(v.a + s*(v.b - v.a)).toFixed(4)})`;
     dim.style.opacity = (clamp(s * 1.15) * .9).toFixed(3);
     shade.style.opacity = clamp(1 - s * 2.2).toFixed(3);
     shade.style.visibility = s > .45 ? 'hidden' : '';
@@ -1757,7 +1772,7 @@ const cine = document.getElementById('inicio');
       const jump = place[i] !== null && Math.abs(d - place[i]) > 2;
       if (jump || place[i] === null) p.style.transition = 'none';
       p.style.transform = `translate3d(${d * 72}%,0,0) translateZ(${(Math.abs(d) * -.4 * 64).toFixed(1)}vw) rotateY(${d * -34}deg)`;
-      p.style.opacity = d < 0 && innerWidth > 1024 ? 0 : Math.abs(d) > 1 ? .5 : 1;
+      p.style.opacity = d < 0 && !stacked ? 0 : Math.abs(d) > 1 ? .5 : 1;
       if (jump || place[i] === null) { p.offsetWidth; p.style.transition = ''; if (jump && !reduce) p.animate([{opacity:0},{opacity:p.style.opacity}], 900); }
       p.classList.toggle('on', d === 0);
       place[i] = d;
