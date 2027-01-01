@@ -121,13 +121,6 @@ h1,h2,h3{margin:0}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* PROBLEMS */
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.prob{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:18px;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-.prob:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(0,0,0,.35)}
-.prob .num{font:13px var(--mono);color:var(--accent-ink)}
-.prob del{font-size:16px;color:var(--soft);text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) 0 58%/0 1.5px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .8s var(--ease) .3s}
-.prob.in del{background-size:100% 1.5px}
-.prob p{margin:0;font-size:clamp(19px,2vw,23px);font-weight:600;line-height:1.3}
 
 /* ===== TRABAJOS ===== */
 .tilt{perspective:1400px}
@@ -628,6 +621,35 @@ footer{position:relative;background:#05070C;color:#E6E6E6;box-shadow:0 0 0 100vm
 .sg a:hover{transform:rotate(-1.6deg)}.sg:nth-child(even) a:hover{transform:rotate(1.6deg)}.sg a:hover::after{opacity:.55}.sg a:hover img{transform:translateY(-8px) rotate(-7deg) scale(1.07)}.sg a:hover small{color:#fff}
 .sg a:focus-visible{outline:0}.sg a:focus-visible .sg-box{outline:3px solid #fff;outline-offset:5px}
 .sg-you .sg-box{align-items:center;background:rgba(18,24,40,.6);color:#DDE3F5;box-shadow:none;outline:2px dashed #8E9CC8;outline-offset:-2px}.sg-you b{width:100%;text-align:center;overflow-wrap:anywhere}.sg-you a::before{border-style:dashed}
+/* ===== LO QUE CAMBIA: un interruptor da vuelta a las tres escenas ===== */
+.cb-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;align-items:end;margin-bottom:clamp(34px,4vw,52px)}.cb-head .h2{grid-column:1/-1;max-width:760px}.cb-head .lead{max-width:520px}
+.cb-sw{display:flex;align-items:center;gap:16px;min-height:64px;padding:0 24px;border:0;border-radius:20px;background:#121828;box-shadow:inset 0 0 0 1px #3A4770;color:#8F98AF;font:600 17px var(--sans);cursor:pointer;white-space:nowrap}
+.cb-sw i{position:relative;width:78px;height:42px;border-radius:14px;background:#0B1020;box-shadow:inset 0 0 0 1.5px #4B5A86;transition:background .4s,box-shadow .4s}.cb-sw i::after{content:"";position:absolute;left:5px;top:5px;width:32px;height:32px;border-radius:10px;background:linear-gradient(180deg,#FDFDFE,#AEB5C6);transition:transform .45s var(--ease)}
+.cb-sw[aria-checked=true] i{background:#25D366;box-shadow:0 0 26px rgba(37,211,102,.45)}.cb-sw[aria-checked=true] i::after{transform:translateX(36px)}
+.cb-sw[aria-checked=true] span:last-child,.cb-sw[aria-checked=false] span:first-child{color:#fff}.cb-sw:hover{background:#1A2342}
+.cbs{--sa:#E4572E;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.cb{perspective:1500px}.cb-in{display:grid;height:100%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.1,.15,1)}.cb.si .cb-in{transform:rotateY(180deg)}
+.cb-f{position:relative;grid-area:1/1;display:flex;flex-direction:column;padding:10px 10px 26px;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cb-no{background:#0E121C;box-shadow:inset 0 0 0 1px #262C3A;color:#A4ABBD}.cb-si{transform:rotateY(180deg);background:#17203A;box-shadow:inset 0 0 0 1px #5A688F}
+.cb h3{margin:24px 16px 0;font-size:24px;font-weight:600;line-height:1.2}.cb-f > p{margin:8px 16px 0;font-size:17px;line-height:1.45;text-wrap:pretty}.cb-si > p{color:#D5DAE6}
+.cb-s{position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px;height:312px;padding:20px;border-radius:20px;overflow:hidden;font-size:15px;line-height:1.3}
+.cb-no .cb-s{background:#171C29}.cb-si .cb-s{background:radial-gradient(90% 90% at 70% 20%,color-mix(in srgb,var(--sa) 88%,#fff),color-mix(in srgb,var(--sa) 46%,#17203A))}
+.cb-o{position:absolute;z-index:2;right:-10px;top:-26px;width:118px;height:118px}.cb-o:not([src]){visibility:hidden}
+.cb-fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:10px;border-radius:16px;background:#232A3A}.cb-fotos span{aspect-ratio:1;border-radius:8px;transform:rotate(var(--r));background:linear-gradient(135deg,transparent 48%,#58627A 49%) 0 100%/70% 55% no-repeat,radial-gradient(circle at 70% 30%,#77829C 12%,transparent 13%),#3D465B}.cb-fotos .n{display:grid;place-items:center;background:#3D465B;color:#DDE1EC;font-weight:600}
+.cb-b{align-self:flex-end;max-width:84%;padding:10px 15px;border-radius:16px 16px 4px 16px;background:#2C3448;color:#C6CCDA;font-style:normal}.cb-b.in{align-self:flex-start;border-radius:16px 16px 16px 4px;background:#232A3A}
+.cb-v{color:#FF9B8A;font-size:14.5px}
+.cb-q{position:relative;z-index:1;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 15px;border-radius:14px;background:#fff;color:#2A3247;font-weight:500}.cb-q span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cb-no .cb-q{background:#3D465B;color:#D5DAE6}
+.cb-r{padding:12px 15px;border-radius:13px;background:#232A3A}.cb-r b{display:block;font-weight:600;color:#C6CCDA}.cb-r i{display:block;width:70%;height:7px;margin-top:8px;border-radius:4px;background:#414A60}.cb-r.no{background:none;outline:1.5px dashed #69738D;outline-offset:-1.5px}
+.cb-map{position:absolute;inset:0;background:linear-gradient(28deg,transparent 46%,rgba(255,255,255,.5) 46.4% 49%,transparent 49.4%) ,linear-gradient(-58deg,transparent 60%,rgba(255,255,255,.4) 60.4% 62.4%,transparent 62.8%),linear-gradient(118deg,transparent 24%,rgba(255,255,255,.3) 24.4% 26%,transparent 26.4%);opacity:.55}
+.cb-w{position:relative;padding:18px 18px 16px;border-radius:18px;background:#fff;color:#161B2B;box-shadow:0 18px 30px -18px rgba(10,14,30,.7)}.cb-w li{line-height:1.25}.cb-w > b{display:block;padding-right:64px;font-size:20px;font-weight:700;line-height:1.15;letter-spacing:-.02em;overflow-wrap:anywhere}
+.cb-w ul{list-style:none;margin:10px 0 14px;padding:0}.cb-w li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #E1E4EC}.cb-w li b{white-space:nowrap;font-weight:600}
+.cb-w u{display:block;padding:11px 14px;border-radius:12px;background:#25D366;color:#062B14;font-weight:700;text-align:center;text-decoration:none}
+.cb-w small{display:block;color:#4C556B;font-size:14.5px}.cb-g{margin-top:auto}.cb-g > b{padding-right:0;margin-bottom:5px}.cb-g p{display:flex;gap:8px;margin:13px 0 0}.cb-g u{flex:1;background:#E8ECF6;color:#223060}.cb-g u:first-child{background:#223060;color:#fff}
+.cb-a ul{margin-bottom:0}.cb-a li{justify-content:flex-start;padding:9px 0}.cb-a li span{font-weight:600}.cb-a li small{font-weight:400}.cb-a svg{flex:none;width:26px;height:26px;padding:5px;border-radius:9px;background:#25D366;color:#062B14}
+.cb-si .cb-pin{top:54px;right:22px;width:104px;height:104px}
+@media (max-width:1000px){.cbs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(82vw,360px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding:30px var(--pad) 6px;scroll-padding-inline:var(--pad)}.cbs::-webkit-scrollbar{display:none}.cb{scroll-snap-align:start}.cb-head{margin-bottom:0}}
+@media (max-width:1100px){.cb-s{height:346px;padding:16px}.cb-w{padding:16px 15px 14px}.cb-si .cb-pin{top:66px;right:16px;width:92px;height:92px}.cb-g u{padding-inline:6px;font-size:14.5px;white-space:nowrap}.cb-w ul{margin:8px 0 10px}.cb-a ul{margin-bottom:0}}
+@media (max-width:760px){.cb-head{grid-template-columns:minmax(0,1fr)}.cb-sw{justify-content:center;margin-top:8px}}
 @media (max-width:389px){.steps button{font-size:12px!important}}
 @media (max-width:760px),(max-width:1024px) and (orientation:portrait){
   .hero{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:clamp(10px,1.7vh,18px);padding-top:104px;padding-bottom:36px}
@@ -703,8 +725,6 @@ footer{position:relative;background:#05070C;color:#E6E6E6;box-shadow:0 0 0 100vm
 /* ===== TABLET ===== */
 @media (max-width:1024px){
   .cine{--tw:80vw}
-  .grid3{grid-template-columns:1fr 1fr}
-  .grid3 .prob:last-child{grid-column:span 2}
 }
 @media (max-width:1024px) and (orientation:portrait){
 }
@@ -720,8 +740,6 @@ footer{position:relative;background:#05070C;color:#E6E6E6;box-shadow:0 0 0 100vm
   .site.mini{aspect-ratio:auto;border-radius:16px}
   body{font-size:16px}
   .cta-row .btn{flex:1 1 100%}
-  .grid3{grid-template-columns:1fr}
-  .grid3 .prob:last-child{grid-column:auto}
   .eyebrow{font-size:12px}
 }
 @media (max-width:760px) and (max-height:720px){
@@ -904,15 +922,25 @@ footer{position:relative;background:#05070C;color:#E6E6E6;box-shadow:0 0 0 100vm
   </ul>
 </section>
 
-<section class="wrap sec c1" style="padding-top:0">
-  <div class="sec-head">
-    <h2 class="h2" data-r style="max-width:720px">Lo que cambia cuando tu negocio <span class="it">tiene web.</span></h2>
-    <p class="lead" data-r style="--d:.15s">No vendo "una página bonita". Resuelvo tres problemas que tienen casi todos los negocios de la zona.</p>
+<section class="wrap sec c1 cambia" id="cambia" style="padding-top:0">
+  <div class="cb-head">
+    <h2 class="h2" data-r>Lo que cambia cuando tu negocio <span class="it">tiene web.</span></h2>
+    <p class="lead" data-r style="--d:.15s">Tres problemas de casi todos los negocios de la zona. Mueve el interruptor y mira cómo quedan.</p>
+    <button class="cb-sw" id="cbSw" type="button" role="switch" aria-checked="true" aria-label="Ver el negocio con web"><span>Sin web</span><i></i><span>Con web</span></button>
   </div>
-  <div class="grid3">
-    <div class="prob" data-r="flip"><div class="num">01 / CATÁLOGO</div><div><del>Mandar 40 fotos por WhatsApp a cada cliente</del></div><p>Un link con todos tus productos, precios y botón de pedido.</p></div>
-    <div class="prob" data-r="flip" style="--d:.12s"><div class="num">02 / GOOGLE</div><div><del>Que te busquen y aparezca la competencia</del></div><p>Aparecer cuando buscan tu rubro en Chimbote, con mapa y horario.</p></div>
-    <div class="prob" data-r="flip" style="--d:.24s"><div class="num">03 / CONFIANZA</div><div><del>Depender solo de un perfil de Instagram</del></div><p>Una web propia que se ve seria y responde las dudas antes de que pregunten.</p></div>
+  <div class="cbs" id="cbs">
+    <article class="cb"><div class="cb-in">
+      <div class="cb-f cb-no"><div class="cb-s" aria-hidden="true"><div class="cb-fotos"><span style="--r:-4deg"></span><span style="--r:3deg"></span><span style="--r:-2deg"></span><span style="--r:5deg"></span><span style="--r:-3deg"></span><span style="--r:2deg"></span><span style="--r:4deg"></span><span style="--r:-3deg" class="n">+33</span></div><em class="cb-b in">¿Y los precios?</em><em class="cb-b">Ya te los paso…</em></div><h3>Tu catálogo</h3><p>Le mandas 40 fotos por WhatsApp a cada cliente.</p></div>
+      <div class="cb-f cb-si"><div class="cb-s" aria-hidden="true"><div class="cb-w"><b data-cb="name"></b><ul data-cb="items"></ul><u>Pedir por WhatsApp</u></div></div><img class="cb-o" id="cbObj" alt="" width="620" height="620" decoding="async"><h3>Tu catálogo</h3><p>Un link con todos tus productos, precios y botón de pedido.</p></div>
+    </div></article>
+    <article class="cb"><div class="cb-in">
+      <div class="cb-f cb-no"><div class="cb-s" aria-hidden="true"><div class="cb-q"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span data-cb="query"></span></div><div class="cb-r"><b>Otro negocio</b><i></i></div><div class="cb-r"><b>La competencia</b><i></i></div><div class="cb-r no"><b>¿Y el tuyo?</b></div></div><h3>Google</h3><p>Te buscan y aparece la competencia.</p></div>
+      <div class="cb-f cb-si"><div class="cb-s" aria-hidden="true"><div class="cb-q"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span data-cb="query"></span></div><div class="cb-map"></div><div class="cb-w cb-g"><b data-cb="name"></b><small data-cb="hours"></small><p><u>Web</u><u>Cómo llegar</u></p></div></div><img class="cb-o cb-pin" src="work/obj/pin.webp" alt="" width="620" height="620" loading="lazy" decoding="async"><h3>Google</h3><p>Apareces cuando buscan tu rubro en Chimbote, con mapa y horario.</p></div>
+    </div></article>
+    <article class="cb"><div class="cb-in">
+      <div class="cb-f cb-no"><div class="cb-s" aria-hidden="true"><em class="cb-b in">¿Cuánto cuesta?</em><em class="cb-b in">¿Dónde quedan?</em><em class="cb-b in">¿Atienden hoy?</em><small class="cb-v">3 mensajes sin responder</small></div><h3>La confianza</h3><p>Dependes de un perfil de Instagram y los mensajes se acumulan.</p></div>
+      <div class="cb-f cb-si"><div class="cb-s" aria-hidden="true"><div class="cb-w cb-a"><b data-cb="name"></b><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Cuánto cuesta<small data-cb="price"></small></span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Dónde queda<small>Chimbote, con mapa</small></span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Cuándo atiende<small data-cb="hours"></small></span></li></ul></div></div><img class="cb-o" src="work/obj/abierto.webp" alt="" width="620" height="620" loading="lazy" decoding="async"><h3>La confianza</h3><p>Una web propia que se ve seria y responde las dudas antes de que pregunten.</p></div>
+    </div></article>
   </div>
 </section>
 
@@ -1617,6 +1645,21 @@ if (!reduce) addEventListener('load', () => setTimeout(() => {
   }));
 }
 
+// Lo que cambia: llega "sin web" y el interruptor se enciende solo una vez; después lo maneja la persona.
+{
+  const sw = document.getElementById('cbSw'), cards = [...document.querySelectorAll('.cb')];
+  const face = (c, on) => { c.classList.toggle('si', on); c.querySelector('.cb-no').setAttribute('aria-hidden', on); c.querySelector('.cb-si').setAttribute('aria-hidden', !on); };
+  let used = false;
+  const turn = on => { sw.setAttribute('aria-checked', on); cards.forEach((c, i) => setTimeout(() => face(c, on), reduce ? 0 : i * 130)); };
+  sw.addEventListener('click', () => { used = true; turn(sw.getAttribute('aria-checked') !== 'true'); });
+  cards.forEach(c => c.addEventListener('click', () => { used = true; face(c, !c.classList.contains('si')); }));
+  if (reduce) turn(true);
+  else {
+    sw.setAttribute('aria-checked', false);
+    new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); setTimeout(() => { if (!used) turn(true); }, 1500); } }, {threshold:.45}).observe(cards[0]);
+  }
+}
+
 // Trabajos: galería giratoria sobre el desplazamiento nativo, con filtro y miniaturas.
 const work = document.querySelector('.work');
 {
@@ -1690,7 +1733,7 @@ const work = document.querySelector('.work');
 }
 
 // Aparición al hacer scroll
-const reveal = document.querySelectorAll('[data-r], .plan, .prob');
+const reveal = document.querySelectorAll('[data-r], .plan');
 const countEl = document.getElementById('count');
 const lite = reduce || matchMedia('(max-width:760px),(pointer:coarse)').matches;
 if (lite || !('IntersectionObserver' in window)) {
@@ -2387,7 +2430,7 @@ async function object(i){
   pic.src = src;
   await pic.decode().catch(() => {});
   if (shownObj !== i) return;
-  $('siteObj').src = $('miniObj').src = src;
+  $('siteObj').src = $('miniObj').src = $('cbObj').src = src;
   document.querySelectorAll('.pobj').forEach((p, n) => {
     p.src = src;
     if (!reduce) p.animate([{transform:'translate(-50%,-50%) scale(.4) rotate(-12deg)',opacity:0},{transform:'translate(-50%,-50%)',opacity:1}], {duration:650,delay:n * 45,easing:'cubic-bezier(.2,.9,.2,1)',fill:'backwards'});
@@ -2399,7 +2442,7 @@ async function object(i){
 }
 {
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { near3d = true; object(sel); io.disconnect(); } }, {rootMargin:'900px'});
-  io.observe($('tryView')); io.observe($('plansBox'));
+  io.observe($('cbs')); io.observe($('tryView')); io.observe($('plansBox'));
 }
 new IntersectionObserver(([e]) => {
   $('dock').classList.toggle('sum', e.isIntersecting);
@@ -2415,10 +2458,14 @@ function drawSite(){
   $('miniName').textContent = name; if (near3d) object(sel);
   const [list, items, hours, font] = PAGES[sel], [sf, sw, ss, sc] = FONTS[font];
   for (const el of [site, $('siteMini')]) for (const [k, v] of [['--sf',sf],['--sw',sw],['--ss',ss],['--sc',sc]]) el.style.setProperty(k, v);
+  const line = ([t, p]) => { const li = document.createElement('li'); li.append(t, Object.assign(document.createElement('b'), {textContent:p})); return li; };
+  const cb = {name, hours, query: (sel === 10 ? 'negocios' : rubros[sel][0].toLowerCase()) + ' en Chimbote', price: items[0][0] + ', ' + items[0][1]};
+  document.querySelectorAll('[data-cb]').forEach(el => { el.dataset.cb === 'items' ? el.replaceChildren(...items.map(line)) : el.textContent = cb[el.dataset.cb]; });
+  $('cbs').style.setProperty('--sa', acc);
   const sx = {list, hours, tag, where:'Chimbote, Áncash'};
   document.querySelectorAll('[data-sx]').forEach(el => {
     if (el.dataset.sx !== 'items') { el.textContent = sx[el.dataset.sx]; return; }
-    el.replaceChildren(...items.map(([t, p]) => { const li = document.createElement('li'); li.append(t, Object.assign(document.createElement('b'), {textContent:p})); return li; }));
+    el.replaceChildren(...items.map(line));
   });
   const [, phrase, rec, why] = rubros[sel];
   if (rec !== shownRec || sel !== recFor) { shownRec = rec; recFor = sel; showPlan(rec); }
