@@ -1,6 +1,8 @@
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "wbweb",
+  "main": "cloudflare/worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "." }
+  "workers_dev": true,
+  "site": { "bucket": ".", "exclude": ["wrangler.jsonc", "cloudflare/**"] }
 }
