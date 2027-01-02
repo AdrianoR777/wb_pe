@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/:path((?!googlee3ae792d4dc8a33c\\.html).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "wbpe.vercel.app"
+        }
+      ],
+      "destination": "https://wbweb.site/:path",
+      "permanent": true
+    }
+  ]
+}

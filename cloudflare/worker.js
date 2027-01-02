@@ -10,8 +10,9 @@ const TYPES = {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.hostname.startsWith('www.')) {
-      url.hostname = url.hostname.slice(4);
+    // Una sola dirección para Google: www y la copia de workers.dev llevan al dominio.
+    if (url.hostname === 'www.wbweb.site' || url.hostname === 'wbweb.trjospuntocom.workers.dev') {
+      url.hostname = 'wbweb.site';
       return Response.redirect(url.href, 301);
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') {
